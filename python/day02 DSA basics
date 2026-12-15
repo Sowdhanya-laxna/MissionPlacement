@@ -65,134 +65,75 @@ arr = [10, 20, 10, 30, 40, 20, 50]
 distinct_ele(arr)
 
 #Matrix:
+matrix=[
+    [1,2,3],
+    [4,5,6],
+    [7,8,9]
+    ]
+row=len(matrix)
+col=len(matrix[0])
+ 
+print(row,col)
+print(matrix)
 
 
-# Function to display a matrix
-def display(a):
-    for i in range(len(a)):
-        for j in range(len(a[0])):
-            print(a[i][j], end=" ")
-        print()
+#Bubble sort
 
 
-# Matrix Addition
-def addition(a, b):
-    result = []
+unsort=[5,2,8,1,9]
+print(unsort)
 
-    for i in range(len(a)):
-        row = []
-        for j in range(len(a[0])):
-            row.append(a[i][j] + b[i][j])
-        result.append(row)
-
-    print("Addition:")
-    display(result)
-
-
-# Matrix Subtraction
-def subtraction(a, b):
-    result = []
-
-    for i in range(len(a)):
-        row = []
-        for j in range(len(a[0])):
-            row.append(a[i][j] - b[i][j])
-        result.append(row)
-
-    print("Subtraction:")
-    display(result)
+def bubble_sort(arr):
+    for i in range(len(arr)):
+        for j in range(len(arr)-i-1):
+            if arr[j]>arr[j+1]:
+                arr[j],arr[j+1]=arr[j+1],arr[j]
+                
+bubble_sort(unsort)
+print(unsort)
 
 
-# Matrix Multiplication
-def multiplication(a, b):
-    result = []
+#two pointers
 
-    for i in range(len(a)):
-        row = []
+def two_sum(arr,n):
+    arr.sort()
+    left=0
+    right=len(arr)-1
+    while(left<right):
+        sum=arr[left]+arr[right]
+        if sum==n:
+            print(left,right)
+            break
+        elif sum<n:
+            left +=1
+        else:
+            right -=1
+  
+list=[2, 7, 11, 15]
+target = 9
+two_sum(list,target)
 
-        for j in range(len(b[0])):
-            total = 0
-
-            for k in range(len(b)):
-                total = total + a[i][k] * b[k][j]
-
-            row.append(total)
-
-        result.append(row)
-
-    print("Multiplication:")
-    display(result)
-
-
-# Matrix Transpose
-def transpose(a):
-    result = []
-
-    for j in range(len(a[0])):
-        row = []
-
-        for i in range(len(a)):
-            row.append(a[i][j])
-
-        result.append(row)
-
-    print("Transpose:")
-    display(result)
+#Sliding window
+def max_k_consecutive(arr,k):
+    total=sum(arr[:k])
+    maximum =total
+    for i in range(k,len(arr)):
+        total=total-arr[i-k]+arr[i]
+        if maximum<total:
+            maximum=total
+    print(maximum)
+num= [1, 4, 2, 10, 23, 3, 1, 0, 20]
+n = 4
+max_k_consecutive(num,n)
 
 
-# Row Sum
-def row_sum(a):
-    print("Row Sum:")
 
-    for i in range(len(a)):
-        total = 0
+#count of element
 
-        for j in range(len(a[0])):
-            total = total + a[i][j]
-
-        print(total)
-
-
-# Column Sum
-def column_sum(a):
-    print("Column Sum:")
-
-    for j in range(len(a[0])):
-        total = 0
-
-        for i in range(len(a)):
-            total = total + a[i][j]
-
-        print(total)
-
-
-# Main Diagonal Sum
-def diagonal_sum(a):
-    total = 0
-
-    for i in range(len(a)):
-        total = total + a[i][i]
-
-    print("Main Diagonal Sum:", total)
-
-
-# Main Program
-a = [[1, 2], [3, 4]]
-b = [[5, 6], [7, 8]]
-
-print("Matrix A:")
-display(a)
-
-print("Matrix B:")
-display(b)
-
-addition(a, b)
-subtraction(a, b)
-multiplication(a, b)
-transpose(a)
-row_sum(a)
-column_sum(a)
-diagonal_sum(a)
-
-
-#
+def element_count(arr):
+    freq={}
+    for e in arr:
+        freq[e]=freq.get(e,0)+1
+    print(freq)
+list=[50,20,30,10,10,20,40]
+element_count(list)
