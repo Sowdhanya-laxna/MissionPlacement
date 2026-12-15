@@ -1,0 +1,198 @@
+#linear search
+
+def linear_search(arr,t):
+    for i  in range(len(arr)):
+        if arr[i]==t:
+            print("Element found in index",i)
+            break
+    else:
+        print("Element not found ")
+l_num=[10,20,30,40,50]
+target=30
+linear_search(l_num,target)
+
+#Binary Search
+
+
+def binary_search(arr, target):
+
+    low = 0
+    high = len(arr) - 1
+
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            print("Found at index", mid)
+            return
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+arr = [10, 20, 30, 40, 50, 60, 70]
+target = 50
+binary_search(arr, target)
+
+#maximum and minimum elements in an array:
+
+def max_ele(arr):
+    maximum = arr[0]
+    for e in arr:
+        if e > maximum:
+            maximum = e
+    print("Maximum element:", maximum)
+def min_ele(arr):
+    minimum = arr[0]
+    for e in arr:
+        if e < minimum:
+            minimum = e
+    print("Minimum element:", minimum)
+arr = [10, 50, 20, 5, 80, 30]
+max_ele(arr)
+min_ele(arr)
+
+
+#distinct elements:
+
+def distinct_ele(arr):
+    for i in range(len(arr)):
+        count = 0
+        for j in range(len(arr)):
+            if arr[i] == arr[j]:
+                count += 1
+        if count == 1:
+            print(arr[i])
+arr = [10, 20, 10, 30, 40, 20, 50]
+distinct_ele(arr)
+
+#Matrix:
+
+
+# Function to display a matrix
+def display(a):
+    for i in range(len(a)):
+        for j in range(len(a[0])):
+            print(a[i][j], end=" ")
+        print()
+
+
+# Matrix Addition
+def addition(a, b):
+    result = []
+
+    for i in range(len(a)):
+        row = []
+        for j in range(len(a[0])):
+            row.append(a[i][j] + b[i][j])
+        result.append(row)
+
+    print("Addition:")
+    display(result)
+
+
+# Matrix Subtraction
+def subtraction(a, b):
+    result = []
+
+    for i in range(len(a)):
+        row = []
+        for j in range(len(a[0])):
+            row.append(a[i][j] - b[i][j])
+        result.append(row)
+
+    print("Subtraction:")
+    display(result)
+
+
+# Matrix Multiplication
+def multiplication(a, b):
+    result = []
+
+    for i in range(len(a)):
+        row = []
+
+        for j in range(len(b[0])):
+            total = 0
+
+            for k in range(len(b)):
+                total = total + a[i][k] * b[k][j]
+
+            row.append(total)
+
+        result.append(row)
+
+    print("Multiplication:")
+    display(result)
+
+
+# Matrix Transpose
+def transpose(a):
+    result = []
+
+    for j in range(len(a[0])):
+        row = []
+
+        for i in range(len(a)):
+            row.append(a[i][j])
+
+        result.append(row)
+
+    print("Transpose:")
+    display(result)
+
+
+# Row Sum
+def row_sum(a):
+    print("Row Sum:")
+
+    for i in range(len(a)):
+        total = 0
+
+        for j in range(len(a[0])):
+            total = total + a[i][j]
+
+        print(total)
+
+
+# Column Sum
+def column_sum(a):
+    print("Column Sum:")
+
+    for j in range(len(a[0])):
+        total = 0
+
+        for i in range(len(a)):
+            total = total + a[i][j]
+
+        print(total)
+
+
+# Main Diagonal Sum
+def diagonal_sum(a):
+    total = 0
+
+    for i in range(len(a)):
+        total = total + a[i][i]
+
+    print("Main Diagonal Sum:", total)
+
+
+# Main Program
+a = [[1, 2], [3, 4]]
+b = [[5, 6], [7, 8]]
+
+print("Matrix A:")
+display(a)
+
+print("Matrix B:")
+display(b)
+
+addition(a, b)
+subtraction(a, b)
+multiplication(a, b)
+transpose(a)
+row_sum(a)
+column_sum(a)
+diagonal_sum(a)
+
+
+#
